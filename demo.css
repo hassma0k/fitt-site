@@ -1,0 +1,58 @@
+/* The staged replay in the hero (demo.js). Black, white and the page's own green. */
+.fd{width:100%;max-width:360px;justify-self:center;border:1px solid var(--bd);border-radius:28px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.14);padding:16px 16px 12px;box-sizing:border-box}
+.fd *{box-sizing:border-box}.fd p{margin:0}
+.fd button{font:inherit;color:inherit;cursor:pointer}
+.fd button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.fd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.fd-top b{display:block;font-size:19px;line-height:1.3;letter-spacing:-.01em}[dir=rtl] .fd-top b{letter-spacing:0}
+.fd-top small{display:block;color:var(--t2);font-size:14px;line-height:1.4}
+.fd-tag{flex:none;border:1px solid rgba(0,0,0,.22);border-radius:99px;padding:1px 11px;font-size:13px;color:#46464b}
+.fd-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.fd-steps button{min-height:48px;padding:4px 6px;border:0;border-radius:12px;background:#F1F1F3;font-size:13.5px;font-weight:600;line-height:1.25;color:#46464b;transition:background-color .18s,color .18s}
+.fd-steps button:hover{background:var(--as);color:var(--ac)}
+.fd-steps button[aria-pressed=true]{background:var(--ac);color:#fff}
+.fd-stage{position:relative;height:360px;overflow:hidden;border-radius:18px;background:#F4F4F5}
+.fd-pane{position:absolute;inset:0;padding:14px 16px;opacity:0;visibility:hidden}
+.fd-pane.on{opacity:1;visibility:visible}
+/* 1: the job */
+.fd-paste{position:absolute;inset:0;display:grid;place-items:center}
+.fd-paste button{position:relative;min-height:52px;padding:0 30px;border:2px dashed rgba(30,91,63,.5);border-radius:16px;background:#fff;color:var(--ac);font-weight:700;font-size:17px}
+.fd-job{background:#fff;border-radius:14px;padding:16px;font-size:16px;line-height:1.75}
+.fd-job b{display:block;font-size:18px;line-height:1.4;margin-bottom:4px}
+.fd-job p+p{margin-top:10px}
+.fd-job mark{color:inherit;font-weight:700;background:linear-gradient(#a9d8be,#a9d8be) 0 100%/var(--u,100%) 42% no-repeat}
+[dir=rtl] .fd-job mark{background-position:100% 100%}
+.fd-pill{display:inline-block;background:var(--as);color:var(--ac);border-radius:99px;padding:3px 12px;font-size:13.5px;font-weight:700;line-height:1.5}
+.fd-job+.fd-pill{margin-top:12px}
+/* 2: the match */
+.fd-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fd-lab{font-size:14px;font-weight:600;color:var(--t2)}
+.fd-score{direction:ltr;font-size:58px;font-weight:800;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}[dir=rtl] .fd-score{text-align:right}
+.fd-score small{font-size:20px;font-weight:700;color:#77777D;letter-spacing:0}
+.fd-bar{margin-top:9px;font-size:15px;line-height:1.4}.fd-bar b{font-variant-numeric:tabular-nums}
+.fd-bar i{display:block;height:6px;border-radius:9px;background:rgba(0,0,0,.1);margin-top:4px;overflow:hidden}
+.fd-bar i::after{content:"";display:block;height:100%;border-radius:9px;background:var(--ac);transform:scaleX(var(--v));transform-origin:0 50%}[dir=rtl] .fd-bar i::after{transform-origin:100% 50%}
+.fd-self{margin-top:12px!important;font-size:13px;line-height:1.45;color:var(--t2)}
+/* 3: the line and its source */
+.fd-lines{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.fd-lines button{position:relative;display:block;width:100%;min-height:48px;text-align:start;border:1.5px solid transparent;border-radius:12px;background:#fff;padding:7px 12px;font-size:14.5px;line-height:1.35;transition:border-color .18s,background-color .18s}
+.fd-lines button:hover{border-color:rgba(30,91,63,.45)}
+.fd-lines button[aria-pressed=true]{border-color:var(--ac);background:var(--as)}
+.fd-src{position:absolute;inset:auto 0 0;height:118px;padding:9px 16px;background:#fff;border-top:3px solid var(--ac);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.14)}
+.fd-src strong{display:flex;align-items:center;gap:7px;color:var(--ac);font-size:14.5px;line-height:1.4}
+.fd-src svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fd-src p{font-size:15px;line-height:1.4;margin-top:3px}.fd-src small{display:block;font-size:13.5px;color:var(--t2);line-height:1.4;margin-top:3px}
+.fd-tap{position:absolute;inset:50% auto auto 50%;width:26px;height:26px;margin:-13px;border:2.5px solid var(--ac);border-radius:50%;background:rgba(30,91,63,.22);opacity:0;pointer-events:none}
+.fd-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;margin-top:8px;font-size:14.5px;font-weight:600;line-height:1.35}
+.fd .fd-btn{position:relative;flex:none;width:32px;height:32px;padding:0;border:1px solid rgba(0,0,0,.28);border-radius:50%;background:none}
+.fd-btn::after{content:"";position:absolute;inset:-7px}
+.fd-btn svg{display:block;width:18px;height:18px;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fd-btn path{display:none}.fd-btn[data-i=pause] .i-pause,.fd-btn[data-i=play] .i-play,.fd-btn[data-i=again] .i-again{display:block}
+.fd-btn[hidden],.fd:not(.ready) .fd-btn{display:none}
+.fd.ask .fd-lines li:nth-child(2) button{animation:fdask 1.3s ease-out 3}
+@keyframes fdask{from{box-shadow:0 0 0 0 rgba(30,91,63,.5)}to{box-shadow:0 0 0 10px rgba(30,91,63,0)}}
+.fd-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.duo a.glow{animation:fdglow .6s ease-out}
+@keyframes fdglow{from{box-shadow:0 0 0 0 rgba(30,91,63,.7)}to{box-shadow:0 0 0 12px rgba(30,91,63,0)}}
+@media(max-width:780px){.hero2{grid-template-columns:1fr}.fd{max-width:420px}}
+@media(prefers-reduced-motion:reduce){.fd *,.fd *::after,.duo a{animation:none!important;transition:none!important}}
